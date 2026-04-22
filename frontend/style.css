@@ -1,0 +1,256 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    min-height: 100vh;
+    color: #fff;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.2em;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #cfd8ff;
+    font-size: 1em;
+}
+
+.main-container {
+    display: flex;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.intersection-wrapper {
+    background: rgba(255,255,255,0.05);
+    padding: 25px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.intersection {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    margin: 0 auto 20px;
+    background: #4a6741;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.road {
+    position: absolute;
+    background: #2c2c2c;
+}
+
+.vertical {
+    width: 100px;
+    height: 100%;
+    left: 150px;
+}
+
+.horizontal {
+    height: 100px;
+    width: 100%;
+    top: 150px;
+}
+
+/* Road lane markings */
+.vertical::before, .horizontal::before {
+    content: '';
+    position: absolute;
+    background: repeating-linear-gradient(
+        to bottom,
+        #fff 0px, #fff 15px,
+        transparent 15px, transparent 30px
+    );
+}
+
+.vertical::before {
+    width: 2px;
+    height: 100%;
+    left: 49px;
+}
+
+.horizontal::before {
+    height: 2px;
+    width: 100%;
+    top: 49px;
+    background: repeating-linear-gradient(
+        to right,
+        #fff 0px, #fff 15px,
+        transparent 15px, transparent 30px
+    );
+}
+
+/* Signals */
+.signal-box {
+    position: absolute;
+    width: 55px;
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 0.75em;
+    border-radius: 5px;
+    color: white;
+    transition: all 0.3s;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+.red {
+    background: #d32f2f;
+    box-shadow: 0 0 15px rgba(211,47,47,0.8);
+}
+
+.green {
+    background: #388e3c;
+    box-shadow: 0 0 15px rgba(56,142,60,0.9);
+}
+
+.emergency {
+    background: #ff9800 !important;
+    animation: blink 0.5s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.north { top: 10px; left: 172px; }
+.south { bottom: 10px; left: 172px; }
+.east { right: 10px; top: 180px; }
+.west { left: 10px; top: 180px; }
+
+/* Vehicle count labels */
+.count-label {
+    position: absolute;
+    background: rgba(0,0,0,0.7);
+    color: #ffeb3b;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+.north-count { top: 60px; left: 180px; }
+.south-count { bottom: 60px; left: 180px; }
+.east-count { right: 70px; top: 185px; }
+.west-count { left: 70px; top: 185px; }
+
+/* Controls */
+.controls, .emergency-controls {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.emergency-controls {
+    background: rgba(255,152,0,0.15);
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.emergency-controls p {
+    margin-bottom: 10px;
+}
+
+button {
+    padding: 10px 18px;
+    margin: 5px;
+    font-size: 0.95em;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    color: white;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.btn-start { background: #43a047; }
+.btn-stop { background: #fb8c00; }
+.btn-reset { background: #5c6bc0; }
+
+.emergency-controls button {
+    background: #e53935;
+}
+
+/* Stats Panel */
+.stats-panel {
+    background: rgba(255,255,255,0.08);
+    padding: 25px;
+    border-radius: 15px;
+    width: 350px;
+    backdrop-filter: blur(10px);
+}
+
+.stats-panel h2 {
+    margin-bottom: 15px;
+    border-bottom: 2px solid rgba(255,255,255,0.2);
+    padding-bottom: 8px;
+}
+
+.stats-panel h3 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    background: rgba(255,255,255,0.05);
+    margin-bottom: 8px;
+    border-radius: 6px;
+}
+
+.stat-item strong {
+    color: #ffeb3b;
+}
+
+.log-box {
+    background: rgba(0,0,0,0.3);
+    padding: 10px;
+    border-radius: 6px;
+    max-height: 250px;
+    overflow-y: auto;
+    font-size: 0.85em;
+}
+
+.log-entry {
+    padding: 5px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.log-entry.emergency-log {
+    color: #ff9800;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+    color: #cfd8ff;
+    font-size: 0.9em;
+}

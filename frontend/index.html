@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Traffic Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🚦 Smart Traffic Management System</h1>
+    <p class="subtitle">Dynamic Signal Control with Emergency Priority</p>
+</header>
+
+<div class="main-container">
+
+    <!-- Left: Intersection -->
+    <div class="intersection-wrapper">
+        <div class="intersection">
+            <div class="road vertical"></div>
+            <div class="road horizontal"></div>
+
+            <!-- Signals -->
+            <div class="signal-box north red" id="northSignal">RED</div>
+            <div class="signal-box south red" id="southSignal">RED</div>
+            <div class="signal-box east red" id="eastSignal">RED</div>
+            <div class="signal-box west red" id="westSignal">RED</div>
+
+            <!-- Vehicle Counts on Road -->
+            <div class="count-label north-count" id="northCount">0</div>
+            <div class="count-label south-count" id="southCount">0</div>
+            <div class="count-label east-count" id="eastCount">0</div>
+            <div class="count-label west-count" id="westCount">0</div>
+        </div>
+
+        <div class="controls">
+            <button type="button" class="btn-start" onclick="startSimulation()">▶ Start Simulation</button>
+            <button type="button" class="btn-stop" onclick="stopSimulation()">⏸ Pause</button>
+            <button type="button" class="btn-reset" onclick="resetSimulation()">🔄 Reset</button>
+        </div>
+
+        <div class="emergency-controls">
+            <p><strong>🚑 Trigger Emergency Vehicle:</strong></p>
+            <button type="button" onclick="triggerEmergency('north')">North</button>
+            <button type="button" onclick="triggerEmergency('south')">South</button>
+            <button type="button" onclick="triggerEmergency('east')">East</button>
+            <button type="button" onclick="triggerEmergency('west')">West</button>
+        </div>
+    </div>
+
+    <!-- Right: Stats Panel -->
+    <div class="stats-panel">
+        <h2>📊 Live Statistics</h2>
+
+        <div class="stat-item">
+            <span>Current Green:</span>
+            <strong id="currentGreen">-</strong>
+        </div>
+        <div class="stat-item">
+            <span>Total Vehicles Processed:</span>
+            <strong id="totalProcessed">0</strong>
+        </div>
+        <div class="stat-item">
+            <span>Emergency Events:</span>
+            <strong id="emergencyCount">0</strong>
+        </div>
+        <div class="stat-item">
+            <span>Avg. Wait Time:</span>
+            <strong id="avgWait">0s</strong>
+        </div>
+
+        <h3>📜 Event Log</h3>
+        <div class="log-box" id="logBox">
+            <p class="log-entry">System ready. Click Start.</p>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>Smart Traffic Management System | 6th Semester Minor Project | Sivraj Sahu</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
